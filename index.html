@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>画布体验优化 - 试用说明</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      line-height: 1.8;
+      color: #1a1a1a;
+      background: #f8f9fa;
+      padding: 24px;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      padding: 48px 56px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #111;
+    }
+    .meta {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #eee;
+    }
+    h2 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-top: 40px;
+      margin-bottom: 16px;
+      color: #222;
+    }
+    h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 28px;
+      margin-bottom: 10px;
+      color: #333;
+    }
+    p {
+      margin-bottom: 12px;
+      font-size: 15px;
+      color: #444;
+    }
+    .highlight-box {
+      background: #f0f7ff;
+      border-left: 4px solid #3b82f6;
+      padding: 14px 18px;
+      margin: 16px 0;
+      border-radius: 0 8px 8px 0;
+      font-size: 14px;
+      color: #1e40af;
+    }
+    .feature-card {
+      background: #fafafa;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin: 20px 0;
+    }
+    .feature-card h3 {
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-block;
+      background: #10b981;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+    .badge-fix {
+      background: #f59e0b;
+    }
+    .try-it {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #166534;
+    }
+    .try-it::before {
+      content: '\1F9EA  ';
+    }
+    .problem {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 8px 0;
+      font-size: 13px;
+      color: #991b1b;
+    }
+    .problem::before {
+      content: '\26A0\FE0F  ';
+    }
+    ol, ul {
+      margin: 10px 0 10px 24px;
+      font-size: 15px;
+      color: #444;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    .test-path {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin: 20px 0;
+    }
+    .test-path h3 {
+      margin-top: 0;
+      color: #92400e;
+    }
+    .test-path ol {
+      color: #78350f;
+    }
+    .notes {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+    }
+    .notes h2 {
+      font-size: 16px;
+      color: #666;
+    }
+    .notes ul {
+      font-size: 14px;
+      color: #666;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #eee;
+      margin: 32px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>画布体验优化</h1>
+    <div class="meta">日期：2026-05-21 &nbsp;|&nbsp; 状态：开发完成待试用</div>
+
+    <div class="highlight-box">
+      核心改进：解决 AI 生成的图片/视频/音频节点出现在视野之外时，用户不知道结果已出来、也找不到位置的问题。
+    </div>
+
+    <h2>新功能详情</h2>
+
+    <div class="feature-card">
+      <h3><span class="badge">NEW</span> 1. 生成完成后弹出提示，一键跳转</h3>
+      <p><strong>场景：</strong>用户发起图片生成（img2img、扩图、裁剪后生成等），结果节点出现在画布上时：</p>
+      <ul>
+        <li>屏幕底部弹出提示："节点已经生成好了，去看看"（多个节点时显示数量）</li>
+        <li>点击「去看看」按钮，画布自动平滑移动并聚焦到新生成的节点</li>
+        <li>提示持续 8 秒后自动消失</li>
+      </ul>
+      <div class="try-it">对任意图片节点执行生成操作（如 img2img），等结果出来后观察底部提示。</div>
+    </div>
+
+    <div class="feature-card">
+      <h3><span class="badge">NEW</span> 2. 小地图上的红点标记</h3>
+      <p><strong>场景：</strong>新生成的节点在右上角小地图中会显示一个红色跳动的标记（类似地图钉），方便在全局视角快速定位新内容位置。</p>
+      <ul>
+        <li>红点标记会持续约 30 秒后自动消失</li>
+        <li>点击该节点后标记也会立即消失</li>
+      </ul>
+      <div class="try-it">打开右上角小地图，生成内容后观察地图上的红色标记。</div>
+    </div>
+
+    <div class="feature-card">
+      <h3><span class="badge">NEW</span> 3. 新节点出现时的动画效果</h3>
+      <p><strong>场景：</strong>新生成的节点出现时会有一个微妙的「弹入」动画（轻微放大再缩回 + 周围扩散波纹），帮助用户注意到画布上有新东西出现。</p>
+      <ul>
+        <li>动画只播放一次（约 0.6 秒）</li>
+        <li>不影响后续操作</li>
+      </ul>
+      <div class="try-it">在视野范围内生成一个新节点，观察它出现时的动画效果。</div>
+    </div>
+
+    <div class="feature-card">
+      <h3><span class="badge">NEW</span> 4. 派生节点自动纵向排列</h3>
+      <p><strong>场景：</strong>从同一张图片多次生成（如连续做 3 次 img2img），产出的节点现在会<strong>自动竖向排列</strong>在源节点的右侧，不再互相重叠。</p>
+      <ul>
+        <li>第一个派生结果：出现在源节点的右边</li>
+        <li>第二个及以后：出现在上一个派生结果的下方</li>
+        <li>每个节点之间留有固定间距</li>
+      </ul>
+      <div class="problem">之前的问题：多次生成的结果堆在同一个位置，必须手动拖开。</div>
+      <div class="try-it">选择一张图片，连续执行 2-3 次生成操作，观察结果节点是否整齐地纵向排列。</div>
+    </div>
+
+    <div class="feature-card">
+      <h3><span class="badge badge-fix">FIX</span> 5. 生成失败时的错误提示</h3>
+      <p><strong>场景：</strong>图片生成失败时：</p>
+      <ul>
+        <li>节点上会直接显示错误状态（红色错误信息）</li>
+        <li>同时弹出一条错误通知</li>
+      </ul>
+      <div class="problem">之前的问题：失败时用户可能看不到任何反馈，不知道生成已经失败了。</div>
+      <div class="try-it">可以尝试在网络不佳的情况下触发生成，观察失败时的提示。</div>
+    </div>
+
+    <div class="feature-card">
+      <h3><span class="badge">NEW</span> 6. 文本节点支持复制内容</h3>
+      <p><strong>场景：</strong>选中文本节点后执行复制操作（Cmd+C），文本内容会被复制到剪贴板。</p>
+      <div class="try-it">在画布上选中一个文本节点，按 Cmd+C，然后粘贴到其他地方验证内容。</div>
+    </div>
+
+    <div class="feature-card">
+      <h3><span class="badge badge-fix">FIX</span> 7. 分组内节点位置修正</h3>
+      <p><strong>场景：</strong>当节点在分组（Group）内时，新派生节点的放置位置现在能正确计算（之前会出现位置偏移的 bug）。</p>
+      <div class="try-it">将图片节点放入一个 Group 中，然后对该图片执行生成操作，验证结果节点位置是否正常。</div>
+    </div>
+
+    <hr />
+
+    <div class="test-path">
+      <h3>推荐试用路径</h3>
+      <ol>
+        <li>打开一个有图片的画布</li>
+        <li>对图片做 img2img（或其他生成操作）</li>
+        <li>等待生成完成 &rarr; 观察 toast 提示 + 小地图红点 + 弹入动画</li>
+        <li>点击「去看看」&rarr; 画布跳转到新节点</li>
+        <li>重复生成几次 &rarr; 观察节点是否整齐纵向排列</li>
+        <li>将图片拖入 Group 后再做生成 &rarr; 验证位置正确</li>
+      </ol>
+    </div>
+
+    <div class="notes">
+      <h2>已知限制</h2>
+      <ul>
+        <li>只有 AI 生成的媒体节点（图片/视频/音频）会触发提示和动画，用户手动上传的不会</li>
+        <li>小地图标记在 30 秒后自动消失，如果需要更长时间可以反馈</li>
+        <li>toast 提示持续 8 秒，如果觉得太短或太长可以调整</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
